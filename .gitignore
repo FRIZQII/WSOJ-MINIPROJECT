@@ -1,0 +1,5 @@
+data/
+logs/
+public/
+*.log
+*.tmp
