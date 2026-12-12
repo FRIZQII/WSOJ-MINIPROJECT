@@ -20,13 +20,13 @@ esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 # Status tahap dari baris terakhir log yang memuat [tag] dan kata berhasil/gagal
 status_tahap() {
     local tag="$1" line ts
-    line=$(grep -F "[$tag]" "$LOG" 2>/dev/null | grep -E "berhasil|gagal" | tail -n 1)
+    line=$(grep -F "[$tag]" "$LOG" 2>/dev/null | grep -E "berhasil|gagal|selesai|ERROR" | tail -n 1)
     if [ -z "$line" ]; then
         echo '<span class="na">Belum ada catatan</span>'
         return
     fi
     ts=$(echo "$line" | cut -d' ' -f1-2)
-    if echo "$line" | grep -q "berhasil"; then
+    if ! echo "$line" | grep -qE "ERROR|gagal"; then
         echo "<span class=\"ok\">OK pada $ts</span>"
     else
         echo "<span class=\"err\">GAGAL pada $ts</span>"
