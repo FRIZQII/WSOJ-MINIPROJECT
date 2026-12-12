@@ -1,0 +1,7 @@
+# crontab untuk akun pipeline
+# Pasang dengan: sudo crontab -u pipeline crontab-pipeline.txt
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# m    h dom mon dow  perintah
+*/5    * *   *   *    /opt/data-pipeline/scripts/monitor.sh >> /opt/data-pipeline/logs/cron.log 2>&1
+0      * *   *   *    /opt/data-pipeline/scripts/run_pipeline.sh >> /opt/data-pipeline/logs/cron.log 2>&1

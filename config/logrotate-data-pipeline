@@ -1,0 +1,10 @@
+# /etc/logrotate.d/data-pipeline
+/opt/data-pipeline/logs/*.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+    copytruncate
+    su pipeline pipeline
+}
