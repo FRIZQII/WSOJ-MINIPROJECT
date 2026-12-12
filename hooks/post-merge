@@ -3,7 +3,7 @@ cd /opt/data-pipeline || exit 1
 [ "$(git branch --show-current)" = "main" ] || exit 0
 log() { echo "$(date '+%F %T') [hook] $1" | tee -a logs/pipeline.log; }
 log "Merge ke main terdeteksi"
-for nama in ingest clean make_dashboard; do
+for nama in ingest clean clean_log make_dashboard; do
     script="scripts/$nama.sh"
     if [ ! -x "$script" ]; then
         log "$nama.sh belum ada atau belum executable, dilewati"

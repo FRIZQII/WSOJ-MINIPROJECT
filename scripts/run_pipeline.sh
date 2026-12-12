@@ -15,7 +15,7 @@ flock -n 9 || { log WARN "run sebelumnya masih berjalan, dilewati"; exit 0; }
 log INFO "pipeline dimulai"
 
 # ingest.sh dan clean.sh = skrip Data Engineer
-for s in ingest.sh clean.sh backup.sh; do
+for s in ingest.sh clean.sh clean_log.sh backup.sh; do
     if [ ! -x "$SC/$s" ]; then
         log ERROR "skrip $s tidak ada / tidak executable, pipeline gagal"
         "$SC/make_dashboard.sh"
