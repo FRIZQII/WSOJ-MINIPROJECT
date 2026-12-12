@@ -14,4 +14,5 @@ for nama in ingest clean clean_log make_dashboard; do
         exit 1
     fi
 done
+git push origin main --follow-tags && log "push ke GitHub sukses" || log "WARN: push ke GitHub gagal"
 log "Hook selesai"
