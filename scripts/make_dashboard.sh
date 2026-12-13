@@ -11,6 +11,7 @@ PUB="$BASE_DIR/public"
 DL="$PUB/download"
 OUT="$PUB/index.html"
 TMP="$OUT.tmp"
+JUDUL="Pantau Udara Surabaya Raya"   # ganti judul di sini
 
 mkdir -p "$DL"
 chmod 755 "$PUB" "$DL"
@@ -43,10 +44,12 @@ if [ -n "$LATEST" ] && [ -f "$CSV" ]; then
     [ -f "${LATEST}ringkasan.txt" ] && RINGKASAN=$(esc < "${LATEST}ringkasan.txt")
 
     # Grafik batang: pengukuran terbaru per kota
-    GRAFIK=$(awk -F, 'NR>1 { if (!($2 in a)) k[++n]=$2; a[$2]=$3; b[$2]=$4; if ($3>m) m=$3; if ($4>m) m=$4 }
+    GRAFIK=$(awk -F, 'function kl(v,a,b){ return v<=a?"baik":(v<=b?"sedang":"bad") }
+      NR>1 { if (!($2 in p)) k[++n]=$2; p[$2]=$3; q[$2]=$4; if ($3>m) m=$3; if ($4>m) m=$4 }
       END { if (m<=0) m=1
         for (i=1;i<=n;i++) { c=k[i]
-          printf "<div class=\"row\"><span>%s</span><div><i class=\"p25\" style=\"width:%.1f%%\">%s</i><i class=\"p10\" style=\"width:%.1f%%\">%s</i></div></div>\n", c, a[c]*100/m, a[c], b[c]*100/m, b[c] } }' "$CSV")
+          printf "<div class=\"row\"><span>%s</span><div><div class=\"bar\"><i class=\"%s\" style=\"width:%.1f%%\"></i><em>PM2.5: %s</em></div><div class=\"bar\"><i class=\"%s\" style=\"width:%.1f%%\"></i><em>PM10: %s</em></div></div></div>\n", c, kl(p[c],15.5,55.4), p[c]*80/m, p[c], kl(q[c],50,150), q[c]*80/m, q[c] } }' "$CSV")
+    BURUK=$(awk -F, 'NR>1 { n++; if ($3>55.4) b++ } END { if (n) printf "%d", b*100/n + 0.5; else print 0 }' "$CSV")
 
     # Grafik garis: rata-rata PM2.5 semua kota per jam
     TREN=$(awk -F, 'NR>1 { if (!($1 in s)) t[++n]=$1; s[$1]+=$3; c[$1]++ }
@@ -61,7 +64,10 @@ if [ -n "$LATEST" ] && [ -f "$CSV" ]; then
         print "</svg>" }' "$CSV")
 
     TABEL=$( { head -n 1 "$CSV"; tail -n +2 "$CSV" | tail -n 10; } | esc | awk -F, '
-      { tag=(NR==1)?"th":"td"; printf "<tr>"; for(i=1;i<=NF;i++) printf "<%s>%s</%s>", tag, $i, tag; print "</tr>" }')
+      { tag=(NR==1)?"th":"td"; printf "<tr>"
+        for(i=1;i<=NF;i++) { c=""; if (NR>1 && ((i==3 && $i>55.4) || (i==4 && $i>150))) c=" class=\"merah\""
+          printf "<%s%s>%s</%s>", tag, c, $i, tag }
+        print "</tr>" }')
 fi
 
 # Grafik status HTTP dari access log yang sudah dibersihkan
@@ -70,7 +76,7 @@ HTTP='<p class="na">Belum ada kunjungan hari ini</p>'
 if [ -n "$AKSES" ] && [ "$(wc -l < "$AKSES")" -gt 1 ]; then
     HTTP=$(awk -F, 'NR>1 && $6 ~ /^[0-9]+$/ { n[$6]++ }
       END { for (s in n) if (n[s]>m) m=n[s]
-        for (s in n) printf "<div class=\"row\"><span>HTTP %s</span><div><i class=\"%s\" style=\"width:%.1f%%\">%d</i></div></div>\n", s, (s<400?"p25":"bad"), n[s]*100/m, n[s] }' "$AKSES" | sort)
+        for (s in n) printf "<div class=\"row\"><span>HTTP %s</span><div><div class=\"bar\"><i class=\"%s\" style=\"width:%.1f%%\"></i><em>%d</em></div></div></div>\n", s, (s<400?"p25":"bad"), n[s]*80/m, n[s] }' "$AKSES" | sort)
 fi
 
 LOAD=$(cut -d' ' -f1-3 /proc/loadavg)
@@ -86,9 +92,9 @@ cat > "$TMP" << EOF
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="300">
-<title>Data Portal - Dashboard Pipeline</title>
+<title>$JUDUL</title>
 <style>
- body{font-family:system-ui,sans-serif;margin:0;background:#eef2f7;color:#1f2937}
+ body{font-family:system-ui,sans-serif;margin:0;color:#1f2937;background:#dbeafe url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'><path fill='%2393b4c8' d='M0 200L200 60L340 170L520 20L720 180L900 80L1200 190V260H0Z'/><path fill='%23496a81' d='M0 260V210H60V170H100V210H150V150H175V130H190V150H215V210H300V185H360V220H470V160H520V200H560V140H600V220H720V180H790V215H880V150H905V120H915V150H940V215H1040V175H1100V205H1200V260Z'/></svg>") no-repeat fixed bottom/100% 45vh}
  header{background:linear-gradient(120deg,#1e3a8a,#0d9488);color:#fff;padding:24px}
  header h1{margin:0} header p{margin:6px 0 0;opacity:.85}
  main{max-width:1000px;margin:auto;padding:16px}
@@ -100,7 +106,11 @@ cat > "$TMP" << EOF
  .card.ok{border-color:#16a34a} .ok b{color:#16a34a} .card.err{border-color:#dc2626} .err b{color:#dc2626}
  .row{display:flex;gap:10px;margin:8px 0;align-items:center} .row span{width:90px} .row>div{flex:1}
  .row i,.meter i{display:block;font-style:normal;border-radius:4px}
- .row i{color:#fff;font-size:.75em;padding:2px 0 2px 6px;margin:2px 0;white-space:nowrap}
+ .bar{display:flex;align-items:center;gap:8px;margin:3px 0} .bar i{flex:none;height:18px;min-width:3px}
+ .bar em{font-style:normal;font-size:.8em;white-space:nowrap;color:#374151}
+ .baik{background:#16a34a} .sedang{background:#2563eb}
+ td.merah{color:#dc2626;font-weight:700} .buruk{display:flex;gap:16px;align-items:center;border-left:8px solid #dc2626} .buruk b{font-size:2.6em;color:#dc2626}
+ .ket i{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 4px 0 12px;vertical-align:middle}
  .p25{background:#2563eb} .p10{background:#0d9488} .bad{background:#dc2626}
  .meter{margin:10px 0} .meter>div{background:#e5e7eb;border-radius:4px} .meter i{height:10px;background:#0d9488}
  svg{width:100%;height:auto} svg text{font-size:12px;text-anchor:middle;fill:#374151}
@@ -111,14 +121,17 @@ cat > "$TMP" << EOF
 </style>
 </head>
 <body>
-<header><h1>Dashboard Data Pipeline</h1><p>Kualitas udara 5 daerah &middot; diperbarui $(date '+%F %T') &middot; host: $(hostname)</p></header>
+<header><h1>$JUDUL</h1><p>Kualitas udara 5 daerah &middot; diperbarui $(date '+%F %T') &middot; host: $(hostname)</p></header>
 <main>
 <div class="cards">
 $(kartu ingest "Pengambilan data")
 $(kartu clean "Pembersihan data")
 $(kartu backup "Backup")
 </div>
-<section><h2>PM2.5 (biru) dan PM10 (hijau) terbaru, &micro;g/m&sup3;</h2>$GRAFIK</section>
+<section class="buruk"><b>${BURUK:-0}%</b><span>pengukuran PM2.5 hari ini berada di kategori Tidak Sehat atau lebih buruk</span></section>
+<section><h2>Pengukuran terbaru per daerah, &micro;g/m&sup3;</h2>$GRAFIK
+<p class="ket"><i class="baik"></i>Baik <i class="sedang"></i>Sedang <i class="bad"></i>Tidak Sehat atau lebih buruk</p>
+<p class="na">Batas kategori mengikuti ISPU (PermenLHK 14/2020). Nilai per jam, jadi hanya indikasi, bukan ISPU resmi 24 jam.</p></section>
 <section><h2>Tren rata-rata PM2.5 per jam hari ini</h2>$TREN</section>
 <section><h2>Kunjungan portal menurut status HTTP</h2>$HTTP</section>
 <section><h2>Kondisi server</h2>
