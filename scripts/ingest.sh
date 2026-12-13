@@ -33,18 +33,35 @@ log INFO "Ingest dimulai"
 
 mkdir -p "$RAW_DIR" || { log ERROR "Tidak bisa membuat folder $RAW_DIR"; exit 3; }
 
-if ! cek_jaringan; then
-    log ERROR "Jaringan tidak tersedia, pengambilan data dibatalkan"
-    exit 1
-fi
+# Jaringan kadang putus-sambung, jadi cek jaringan dan unduh dicoba ulang
+PERCOBAAN=3   # jumlah percobaan
+JEDA=20       # detik antar percobaan
+
+coba=1
+until cek_jaringan; do
+    if [ "$coba" -ge "$PERCOBAAN" ]; then
+        log ERROR "Jaringan tidak tersedia setelah $PERCOBAAN percobaan, pengambilan data dibatalkan"
+        exit 1
+    fi
+    log WARN "Jaringan belum tersedia (percobaan $coba/$PERCOBAAN), coba lagi dalam ${JEDA} detik"
+    coba=$((coba + 1))
+    sleep "$JEDA"
+done
 
 OUT="$RAW_DIR/udara_${JAM}.json"
-KODE=$(curl -sS -m 30 -o "$OUT" -w "%{http_code}" "$API_URL" 2>/dev/null)
-if [ "$KODE" != "200" ]; then
-    log ERROR "Unduh API tidak berhasil, kode HTTP $KODE"
-    rm -f "$OUT"
-    exit 2
-fi
+coba=1
+while :; do
+    KODE=$(curl -sS -m 30 -o "$OUT" -w "%{http_code}" "$API_URL" 2>/dev/null)
+    [ "$KODE" = "200" ] && break
+    if [ "$coba" -ge "$PERCOBAAN" ]; then
+        log ERROR "Unduh API tidak berhasil setelah $PERCOBAAN percobaan, kode HTTP $KODE"
+        rm -f "$OUT"
+        exit 2
+    fi
+    log WARN "Unduh API gagal, kode HTTP $KODE (percobaan $coba/$PERCOBAAN), coba lagi dalam ${JEDA} detik"
+    coba=$((coba + 1))
+    sleep "$JEDA"
+done
 
 if ! jq -e 'type=="array" and length==5' "$OUT" > /dev/null 2>&1; then
     log ERROR "Isi data tidak sesuai, bukan 5 titik"

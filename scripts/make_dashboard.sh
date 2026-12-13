@@ -48,7 +48,7 @@ if [ -n "$LATEST" ] && [ -f "$CSV" ]; then
       NR>1 { if (!($2 in p)) k[++n]=$2; p[$2]=$3; q[$2]=$4; if ($3>m) m=$3; if ($4>m) m=$4 }
       END { if (m<=0) m=1
         for (i=1;i<=n;i++) { c=k[i]
-          printf "<div class=\"row\"><span>%s</span><div><i class=\"%s\" style=\"width:%.1f%%\">PM2.5: %s</i><i class=\"%s\" style=\"width:%.1f%%\">PM10: %s</i></div></div>\n", c, kl(p[c],15.5,55.4), p[c]*100/m, p[c], kl(q[c],50,150), q[c]*100/m, q[c] } }' "$CSV")
+          printf "<div class=\"row\"><span>%s</span><div><div class=\"bar\"><i class=\"%s\" style=\"width:%.1f%%\"></i><em>PM2.5: %s</em></div><div class=\"bar\"><i class=\"%s\" style=\"width:%.1f%%\"></i><em>PM10: %s</em></div></div></div>\n", c, kl(p[c],15.5,55.4), p[c]*80/m, p[c], kl(q[c],50,150), q[c]*80/m, q[c] } }' "$CSV")
     BURUK=$(awk -F, 'NR>1 { n++; if ($3>55.4) b++ } END { if (n) printf "%d", b*100/n + 0.5; else print 0 }' "$CSV")
 
     # Grafik garis: rata-rata PM2.5 semua kota per jam
@@ -76,7 +76,7 @@ HTTP='<p class="na">Belum ada kunjungan hari ini</p>'
 if [ -n "$AKSES" ] && [ "$(wc -l < "$AKSES")" -gt 1 ]; then
     HTTP=$(awk -F, 'NR>1 && $6 ~ /^[0-9]+$/ { n[$6]++ }
       END { for (s in n) if (n[s]>m) m=n[s]
-        for (s in n) printf "<div class=\"row\"><span>HTTP %s</span><div><i class=\"%s\" style=\"width:%.1f%%\">%d</i></div></div>\n", s, (s<400?"p25":"bad"), n[s]*100/m, n[s] }' "$AKSES" | sort)
+        for (s in n) printf "<div class=\"row\"><span>HTTP %s</span><div><div class=\"bar\"><i class=\"%s\" style=\"width:%.1f%%\"></i><em>%d</em></div></div></div>\n", s, (s<400?"p25":"bad"), n[s]*80/m, n[s] }' "$AKSES" | sort)
 fi
 
 LOAD=$(cut -d' ' -f1-3 /proc/loadavg)
@@ -106,7 +106,8 @@ cat > "$TMP" << EOF
  .card.ok{border-color:#16a34a} .ok b{color:#16a34a} .card.err{border-color:#dc2626} .err b{color:#dc2626}
  .row{display:flex;gap:10px;margin:8px 0;align-items:center} .row span{width:90px} .row>div{flex:1}
  .row i,.meter i{display:block;font-style:normal;border-radius:4px}
- .row i{color:#fff;font-size:.75em;padding:2px 0 2px 6px;margin:2px 0;white-space:nowrap}
+ .bar{display:flex;align-items:center;gap:8px;margin:3px 0} .bar i{flex:none;height:18px;min-width:3px}
+ .bar em{font-style:normal;font-size:.8em;white-space:nowrap;color:#374151}
  .baik{background:#16a34a} .sedang{background:#2563eb}
  td.merah{color:#dc2626;font-weight:700} .buruk{display:flex;gap:16px;align-items:center;border-left:8px solid #dc2626} .buruk b{font-size:2.6em;color:#dc2626}
  .ket i{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 4px 0 12px;vertical-align:middle}
