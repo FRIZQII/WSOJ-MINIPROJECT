@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="300">
+<title>Pantau Udara Surabaya Raya</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;color:#1f2937;background:#dbeafe url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'><path fill='%2393b4c8' d='M0 200L200 60L340 170L520 20L720 180L900 80L1200 190V260H0Z'/><path fill='%23496a81' d='M0 260V210H60V170H100V210H150V150H175V130H190V150H215V210H300V185H360V220H470V160H520V200H560V140H600V220H720V180H790V215H880V150H905V120H915V150H940V215H1040V175H1100V205H1200V260Z'/></svg>") no-repeat fixed bottom/100% 45vh}
+ header{background:linear-gradient(120deg,#1e3a8a,#0d9488);color:#fff;padding:24px}
+ header h1{margin:0} header p{margin:6px 0 0;opacity:.85}
+ main{max-width:1000px;margin:auto;padding:16px}
+ section,.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px #0001}
+ section{padding:18px;margin:16px 0} h2{margin-top:0;font-size:1.1em}
+ .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+ .card{padding:14px;border-top:5px solid #9ca3af} .card b{display:block;font-size:1.6em}
+ .card small{display:block;font-size:.45em;font-weight:400;color:#6b7280}
+ .card.ok{border-color:#16a34a} .ok b{color:#16a34a} .card.err{border-color:#dc2626} .err b{color:#dc2626}
+ .row{display:flex;gap:10px;margin:8px 0;align-items:center} .row span{width:90px} .row>div{flex:1}
+ .row i,.meter i{display:block;font-style:normal;border-radius:4px}
+ .bar{display:flex;align-items:center;gap:8px;margin:3px 0} .bar i{flex:none;height:18px;min-width:3px}
+ .bar em{font-style:normal;font-size:.8em;white-space:nowrap;color:#374151}
+ .baik{background:#16a34a} .sedang{background:#2563eb}
+ td.merah{color:#dc2626;font-weight:700} .buruk{display:flex;gap:16px;align-items:center;border-left:8px solid #dc2626} .buruk b{font-size:2.6em;color:#dc2626}
+ .ket i{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 4px 0 12px;vertical-align:middle}
+ .p25{background:#2563eb} .p10{background:#0d9488} .bad{background:#dc2626}
+ .meter{margin:10px 0} .meter>div{background:#e5e7eb;border-radius:4px} .meter i{height:10px;background:#0d9488}
+ svg{width:100%;height:auto} svg text{font-size:12px;text-anchor:middle;fill:#374151}
+ table{border-collapse:collapse;width:100%;font-size:.9em} th,td{border-bottom:1px solid #e5e7eb;padding:6px;text-align:left}
+ .scroll{overflow-x:auto} pre{background:#111827;color:#d1d5db;padding:12px;border-radius:8px;overflow-x:auto;font-size:.8em}
+ .btn{display:inline-block;background:#1e3a8a;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none}
+ .na{color:#9ca3af}
+</style>
+</head>
+<body>
+<header><h1>Pantau Udara Surabaya Raya</h1><p>Kualitas udara 5 daerah &middot; diperbarui 2026-12-14 17:00:28 &middot; host: Rizqi361120</p></header>
+<main>
+<div class="cards">
+<div class="card ok"><span>Pengambilan data</span><b>OK<small>2026-12-14 17:00:05</small></b></div>
+<div class="card ok"><span>Pembersihan data</span><b>OK<small>2026-12-14 17:00:06</small></b></div>
+<div class="card ok"><span>Backup</span><b>OK<small>2026-12-14 17:00:17</small></b></div>
+</div>
+<section class="buruk"><b>10%</b><span>pengukuran PM2.5 hari ini berada di kategori Tidak Sehat atau lebih buruk</span></section>
+<section><h2>Pengukuran terbaru per daerah, &micro;g/m&sup3;</h2><div class="row"><span>Bangkalan</span><div><div class="bar"><i class="sedang" style="width:22.8%"></i><em>PM2.5: 19.8</em></div><div class="bar"><i class="baik" style="width:23.1%"></i><em>PM10: 20.0</em></div></div></div>
+<div class="row"><span>Gresik</span><div><div class="bar"><i class="sedang" style="width:22.8%"></i><em>PM2.5: 19.8</em></div><div class="bar"><i class="baik" style="width:23.1%"></i><em>PM10: 20.0</em></div></div></div>
+<div class="row"><span>Mojokerto</span><div><div class="bar"><i class="bad" style="width:79.8%"></i><em>PM2.5: 69.2</em></div><div class="bar"><i class="sedang" style="width:80.0%"></i><em>PM10: 69.4</em></div></div></div>
+<div class="row"><span>Sidoarjo</span><div><div class="bar"><i class="sedang" style="width:39.4%"></i><em>PM2.5: 34.2</em></div><div class="bar"><i class="baik" style="width:39.5%"></i><em>PM10: 34.3</em></div></div></div>
+<div class="row"><span>Surabaya</span><div><div class="bar"><i class="sedang" style="width:22.8%"></i><em>PM2.5: 19.8</em></div><div class="bar"><i class="baik" style="width:23.1%"></i><em>PM10: 20.0</em></div></div></div>
+<p class="ket"><i class="baik"></i>Baik <i class="sedang"></i>Sedang <i class="bad"></i>Tidak Sehat atau lebih buruk</p>
+<p class="na">Batas kategori mengikuti ISPU (PermenLHK 14/2020). Nilai per jam, jadi hanya indikasi, bukan ISPU resmi 24 jam.</p></section>
+<section><h2>Tren rata-rata PM2.5 per jam hari ini</h2><svg viewBox="0 0 600 220" role="img" aria-label="Tren PM2.5">
+<polyline points="40,94.0909 560,40 " fill="none" stroke="#2563eb" stroke-width="3"/>
+<circle cx="40.0" cy="94.1" r="4" fill="#2563eb"/>
+<text x="40.0" y="84.1">20.0</text><text x="40.0" y="205">16:00</text>
+<circle cx="560.0" cy="40.0" r="4" fill="#2563eb"/>
+<text x="560.0" y="30.0">32.6</text><text x="560.0" y="205">17:00</text>
+</svg></section>
+<section><h2>Kunjungan portal menurut status HTTP</h2><div class="row"><span>HTTP 200</span><div><div class="bar"><i class="p25" style="width:80.0%"></i><em>31</em></div></div></div>
+<div class="row"><span>HTTP 404</span><div><div class="bar"><i class="bad" style="width:15.5%"></i><em>6</em></div></div></div></section>
+<section><h2>Kondisi server</h2>
+<div class="meter"><span>Memori: 1640 / 10868 MB</span><div><i style="width:15%"></i></div></div>
+<div class="meter"><span>Disk /: 38%</span><div><i style="width:38%"></i></div></div>
+<p>Beban CPU (1/5/15 menit): 1.76 0.46 0.30</p></section>
+<section><h2>Data terbaru</h2><pre>Ringkasan data kualitas udara tanggal 2026-12-14
+Jumlah baris data : 10
+Rata-rata PM2.5   : 26.3 ug/m3 (semua daerah)
+Rata-rata PM10    : 26.4 ug/m3 (semua daerah)
+
+Per daerah (pengukuran, rata-rata PM2.5, rata-rata PM10, PM2.5 tertinggi):
+- Surabaya   2, 15.9, 16.1, 19.8
+- Gresik     2, 15.9, 16.1, 19.8
+- Sidoarjo   2, 27.9, 27.9, 34.2
+- Mojokerto  2, 55.8, 55.9, 69.2
+- Bangkalan  2, 15.9, 16.1, 19.8
+
+Catatan: data berasal dari model CAMS beresolusi sekitar 45 km, sehingga daerah yang berdekatan dapat bernilai sama.</pre><div class="scroll"><table><tr><th>waktu</th><th>kota</th><th>pm2_5</th><th>pm10</th></tr>
+<tr><td>2026-12-14T16:00</td><td>Bangkalan</td><td>12.0</td><td>12.3</td></tr>
+<tr><td>2026-12-14T16:00</td><td>Gresik</td><td>12.0</td><td>12.3</td></tr>
+<tr><td>2026-12-14T16:00</td><td>Mojokerto</td><td>42.4</td><td>42.4</td></tr>
+<tr><td>2026-12-14T16:00</td><td>Sidoarjo</td><td>21.5</td><td>21.5</td></tr>
+<tr><td>2026-12-14T16:00</td><td>Surabaya</td><td>12.0</td><td>12.3</td></tr>
+<tr><td>2026-12-14T17:00</td><td>Bangkalan</td><td>19.8</td><td>20.0</td></tr>
+<tr><td>2026-12-14T17:00</td><td>Gresik</td><td>19.8</td><td>20.0</td></tr>
+<tr><td>2026-12-14T17:00</td><td>Mojokerto</td><td class="merah">69.2</td><td>69.4</td></tr>
+<tr><td>2026-12-14T17:00</td><td>Sidoarjo</td><td>34.2</td><td>34.3</td></tr>
+<tr><td>2026-12-14T17:00</td><td>Surabaya</td><td>19.8</td><td>20.0</td></tr></table></div>
+<p><a class="btn" href="download/data_terbaru.csv" download>Unduh CSV terbaru</a></p>
+<p class="na">Sumber data: Open-Meteo.com (model CAMS)</p></section>
+<section><h2>Log pipeline (10 baris terakhir)</h2><pre>2026-12-14 17:00:04 [INFO] [ingest] Ping ke air-quality-api.open-meteo.com dibalas
+2026-12-14 17:00:05 [INFO] [ingest] Data udara berhasil diunduh: /opt/data-pipeline/data/raw/2026-12-14/udara_170002.json
+2026-12-14 17:00:05 [INFO] [ingest] Access log Apache disalin: /opt/data-pipeline/data/raw/2026-12-14/access_170002.log (0 baris)
+2026-12-14 17:00:05 [INFO] [ingest] Ingest selesai
+2026-12-14 17:00:05 [INFO] [clean] Pembersihan dimulai
+2026-12-14 17:00:06 [INFO] [clean] CSV bersih dibuat: /opt/data-pipeline/data/clean/2026-12-14/udara.csv (10 baris)
+2026-12-14 17:00:06 [INFO] [clean] Pembersihan selesai
+2026-12-14 17:00:06 [INFO] [clean_log] Pembersihan log selesai: /opt/data-pipeline/data/clean/akses/akses_2026-12-14.csv (37 baris)
+2026-12-14 17:00:07 [INFO] [backup] backup dimulai ke backupuser@127.0.0.1:/home/backupuser/backup_data/
+2026-12-14 17:00:17 [INFO] [backup] backup berhasil</pre></section>
+</main>
+<div id="stale" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#fde68a;color:#000;padding:10px;text-align:center;font-family:sans-serif"></div>
+<script>
+var upd = new Date("2026-12-14T17:00:34+07:00");
+var jam = (Date.now() - upd) / 36e5;
+if (jam > 2) {
+  var el = document.getElementById("stale");
+  el.style.display = "block";
+  el.textContent = "Server sedang offline. Data terakhir diperbarui " + Math.floor(jam) + " jam lalu (" + upd.toLocaleString("id-ID") + ").";
+}
+</script>
+</body>
+</html>
